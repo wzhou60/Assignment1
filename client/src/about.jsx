@@ -13,7 +13,6 @@ export default function About() {
   return (
     <>
       <Info />
-
       <EducationList />
       <ProjectList />
     </>
