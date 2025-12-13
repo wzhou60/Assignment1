@@ -16,8 +16,8 @@
   "main": "server.js",
   "scripts": {
     "dev": "concurrently 'vite' \"nodemon server.js\"",
-    "build": "vite build",
-    "test": "jest",
+    "build": "vite build client",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "node server.js"
   },
   "dependencies": {

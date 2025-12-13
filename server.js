@@ -20,9 +20,6 @@ import mongoose from "mongoose";
 mongoose.Promise = global.Promise; // waits for the promise to be resolved or rejected before moving on to the next line of code
 mongoose
   .connect(config.mongoUri, {
-    //useNewUrlParser: true,
-    //useCreateIndex: true,
-    //useUnifiedTopology: true
     dbName: "Portfolio"
   })
   .then(() => {
