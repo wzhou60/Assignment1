@@ -13,12 +13,13 @@ import path from "path";
 
 const app = express();
 const CURRENT_WORKING_DIR = process.cwd();
-app.use(express.static(path.join(CURRENT_WORKING_DIR, "dist/app")));
+//app.use(express.static(path.join(CURRENT_WORKING_DIR, "dist/app")));
+app.use(express.static(path.join(CURRENT_WORKING_DIR, "client/dist")));
 
 // app.use(cors());
 app.use(cors({
   origin: [
-    "http://localhost:5173",                   // Local Vite
+    "http://localhost:5173",                   
     "https://benevolent-otter-153aa7.netlify.app/" 
   ],
   credentials: true, // Important for cookies/JWT
