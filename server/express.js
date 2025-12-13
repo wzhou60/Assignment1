@@ -14,6 +14,17 @@ import path from "path";
 const app = express();
 const CURRENT_WORKING_DIR = process.cwd();
 app.use(express.static(path.join(CURRENT_WORKING_DIR, "dist/app")));
+
+// app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",                   // Local Vite
+    "https://benevolent-otter-153aa7.netlify.app/" 
+  ],
+  credentials: true, // Important for cookies/JWT
+  methods: ["GET", "POST", "PUT", "DELETE"],
+}));
+
 app.use(express.json()); //This middleware parses incoming requests with JSON payloads and makes it avaliable in req.body
 app.use(express.urlencoded({ extended: true })); //This middleware parses incoming requests with URL-encoded payloads.
 app.use("/", userRoutes);
@@ -26,7 +37,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(compress());
 app.use(helmet());
-app.use(cors());
+
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {
     res.status(401).json({ error: err.name + ": " + err.message });
