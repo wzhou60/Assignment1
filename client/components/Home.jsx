@@ -55,7 +55,7 @@ function Welcome() {
         <h2>Hello, My Name is Jackie</h2>
         <p>
           I am a student at Centennial College and I am currently in the 3rd semester of the
-          Software Engineering Technology program. TESTTTTTTTTTTpullREQUEST!!!!!!!!
+          Software Engineering Technology program. Going to start semester 4 soon.
         </p>
         <div className="missionStatement">
           <h3>Mission Statement</h3>
