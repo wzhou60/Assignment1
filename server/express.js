@@ -9,8 +9,11 @@ import projectRoutes from "./routes/projects.routes.js";
 import educationRoutes from "./routes/educations.routes.js";
 import contactRoutes from "./routes/contacts.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import path from "path";
 
 const app = express();
+const CURRENT_WORKING_DIR = process.cwd();
+app.use(express.static(path.join(CURRENT_WORKING_DIR, "dist/app")));
 app.use(express.json()); //This middleware parses incoming requests with JSON payloads and makes it avaliable in req.body
 app.use(express.urlencoded({ extended: true })); //This middleware parses incoming requests with URL-encoded payloads.
 app.use("/", userRoutes);
